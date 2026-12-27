@@ -1,9 +1,6 @@
 FPM ?= fpm
 PREFIX ?= $(HOME)/.local
-# FortUI's terminal emulator; the desktop window needs no flag.
-FLAGS = FPM_FFLAGS="$${FPM_FFLAGS:-} -O2 -cpp -DENABLE_TERM=1" \
-	FPM_CFLAGS="$${FPM_CFLAGS:-} -O2 -DENABLE_TERM=1" \
-	FPM_LDFLAGS="$${FPM_LDFLAGS:-} -lutil -lpthread"
+FLAGS = FPM_FFLAGS="$${FPM_FFLAGS:-} -O2"
 
 .PHONY: all build run test install clean
 
