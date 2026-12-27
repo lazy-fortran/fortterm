@@ -51,7 +51,7 @@ program fortterm
         write (error_unit, '(a)') "fortterm: " // opts%error
         error stop 2
     end if
-    if (.not. term_available()) error stop "fortterm: FortUI was built without its terminal"
+    if (.not. term_available()) error stop "fortterm: this system starts no programs in new terminals"
     ! Look like the user's xfce4-terminal: font, colours, cursor, size.
     call read_settings(user)
     default_size = 14.0
