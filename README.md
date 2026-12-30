@@ -5,11 +5,11 @@ It shows images from the kitty graphics protocol and from sixel strings, so
 tools such as `chafa`, `kitten icat`, tmux (with sixel) and FortUI's own
 terminal applications draw real pixels. It runs in a window on the GPU
 (Vulkan) or inside another terminal, and it takes the command line of
-xfce4-terminal, so XFCE can use it as its terminal emulator.
+xfce4-terminal, so XFCE can use it as its terminal emulator. At run time the window needs X11
+(libxcb) and a Vulkan driver.
 
 ```sh
-make            # needs only gfortran; at run time X11 (libxcb) and a Vulkan driver
-make install    # ~/.local/bin/fortterm, desktop entry, XFCE helper
+sh install.sh                    # ~/.local/bin/fortterm, desktop entry, XFCE helper; needs gfortran and fpm
 fortterm                         # the login shell
 fortterm -x htop                 # a program with its arguments
 fortterm -e "ls -l | less" -H    # a command line; keep the window open
@@ -31,7 +31,7 @@ character (`'` space gives `'`), and a dead key before a letter it does not
 compose with types both.
 
 To make it XFCE's terminal, choose fortterm under Settings > Default
-Applications > Utilities > Terminal Emulator after `make install`.
+Applications > Utilities > Terminal Emulator after `sh install.sh`.
 
 fortterm takes font, colours, cursor and window size from your xfce4-terminal
 settings (xfconf, else `terminalrc`), and draws the text as xfce4-terminal does,
