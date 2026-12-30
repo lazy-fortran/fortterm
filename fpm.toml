@@ -19,4 +19,4 @@ source-form = "free"
 cpp.suffixes = ["f90"]
 
 [dependencies]
-fortui = { git = "https://github.com/lazy-fortran/fortui.git", rev = "3a9d443b0b7da0c8afde2f3125a12fb6115db0a5" }
+fortui = { git = "https://github.com/lazy-fortran/fortui.git", rev = "6f51aea81f169fc5b4fa57de1d669f846c2a0193" }
