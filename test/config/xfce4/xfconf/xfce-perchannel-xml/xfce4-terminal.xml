@@ -3,4 +3,6 @@
 <channel name="xfce4-terminal" version="1.0">
   <property name="font-name" type="string" value="Monospace 12"/>
   <property name="font-allow-bold" type="bool" value="false"/>
+  <property name="color-cursor" type="string" value="#ff0000"/>
+  <property name="color-cursor-use-default" type="bool" value="false"/>
 </channel>
