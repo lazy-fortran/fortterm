@@ -178,6 +178,7 @@ contains
                 terms(j)%own_palette = .true.
                 terms(j)%cursor_color = cursor_color
                 terms(j)%bold_bright = user%bold_bright
+                terms(j)%allow_bold = user%allow_bold
                 terms(j)%cursor_shape = cursor_shape
                 if (.not. first) then
                     if (allocated(opts%command)) deallocate(opts%command)

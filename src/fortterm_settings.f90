@@ -21,6 +21,8 @@ module fortterm_settings
         integer :: cols = 0, rows = 0
         ! "Show bold text in bright colors" (xfce4-terminal's default: on).
         logical :: bold_bright = .true.
+        ! "Allow bold text"; off, bold text has the regular weight.
+        logical :: allow_bold = .true.
     end type settings_t
 
 contains
@@ -87,6 +89,7 @@ contains
             case ("MiscCursorShape"); key = "misc-cursor-shape"
             case ("MiscDefaultGeometry"); key = "misc-default-geometry"
             case ("ColorBoldIsBright"); key = "color-bold-is-bright"
+            case ("FontAllowBold"); key = "font-allow-bold"
             case default; cycle
             end select
             call apply(s, key, trim(line(eq + 1:)))
@@ -129,6 +132,8 @@ contains
             end do
         case ("color-bold-is-bright", "ColorBoldIsBright")
             s%bold_bright = index(value, "rue") > 0 .or. index(value, "RUE") > 0
+        case ("font-allow-bold")
+            s%allow_bold = index(value, "rue") > 0 .or. index(value, "RUE") > 0
         case ("misc-cursor-shape")
             if (index(value, "IBEAM") > 0) s%cursor_shape = 2
             if (index(value, "UNDERLINE") > 0) s%cursor_shape = 3
