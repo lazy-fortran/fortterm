@@ -69,7 +69,7 @@ contains
             if (user%have_fg) fg = user%fg
             if (user%have_bg) bg = user%bg
             if (user%have_palette) palette = user%palette
-            if (user%have_cursor) cursor_color = user%cursor
+            if (user%have_cursor .and. user%own_cursor) cursor_color = user%cursor
         end if
         if (opts%font_size > 0.0) default_size = opts%font_size
         font_size = default_size

@@ -39,6 +39,7 @@ program test_settings
     call read_settings(user)
     call check(user%found .and. user%font_points == 12.0, "settings in xfconf's file")
     call check(.not. user%allow_bold, "bold text is not allowed")
+    call check(user%have_cursor .and. user%own_cursor, "a cursor colour of the user's own")
 
     if (failures > 0) error stop "settings tests failed"
     print *, "fortterm settings tests passed"

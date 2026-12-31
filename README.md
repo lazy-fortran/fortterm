@@ -37,6 +37,11 @@ fortterm takes font, colours, cursor and window size from your xfce4-terminal
 settings (xfconf, else `terminalrc`), and draws the text as xfce4-terminal does,
 pixel for pixel; command-line options override them.
 
+Chinese, Japanese and Korean, emoji (also flags, skin tones and joined ones) and
+the icons of Nerd Fonts work with every font, a DOS font too: they come from the
+installed fonts, such as `noto-fonts-cjk`, `noto-fonts-emoji` and
+`ttf-nerd-fonts-symbols`, and are fitted into the cells.
+
 Each launch opens a window with its own process. Closing the window ends that
 process. `FORTTERM_TIMING=1` prints startup timings.
 

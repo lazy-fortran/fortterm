@@ -14,6 +14,8 @@ module fortterm_settings
         real :: font_points = 0.0
         real :: dpi = 96.0
         logical :: have_fg = .false., have_bg = .false., have_cursor = .false.
+        ! The cursor has the text's colour unless the user chose another.
+        logical :: own_cursor = .false.
         logical :: have_palette = .false.
         integer(int32) :: fg = 0, bg = 0, cursor = 0, palette(16) = 0
         ! 1 block, 2 bar (I-beam), 3 underline, as fortui_term's CURSOR_*.
@@ -85,6 +87,7 @@ contains
             case ("ColorForeground"); key = "color-foreground"
             case ("ColorBackground"); key = "color-background"
             case ("ColorCursor"); key = "color-cursor"
+            case ("ColorCursorUseDefault"); key = "color-cursor-use-default"
             case ("ColorPalette"); key = "color-palette"
             case ("MiscCursorShape"); key = "misc-cursor-shape"
             case ("MiscDefaultGeometry"); key = "misc-default-geometry"
@@ -114,6 +117,8 @@ contains
             s%found = .true.
         case ("color-cursor")
             call parse_colour(value, s%cursor, s%have_cursor)
+        case ("color-cursor-use-default") ! xfce4-terminal keeps an unused colour
+            s%own_cursor = index(value, "alse") > 0 .or. index(value, "ALSE") > 0
         case ("color-palette")
             a = 1
             s%have_palette = .true.
