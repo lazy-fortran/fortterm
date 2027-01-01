@@ -5,7 +5,7 @@ module fortterm_main
     use fortui
     use fortui_backends, only: ui_init
     use fortui_term, only: term_t, term_close, term_pump, term_available
-    use fortui_terminal, only: terminal, terminal_view_t
+    use fortui_terminal, only: terminal, terminal_keys, terminal_view_t
     use fortterm_args, only: options_t, parse_options, usage
     use fortterm_settings, only: settings_t, read_settings
     implicit none
@@ -97,6 +97,13 @@ contains
 
         do while (.not. ui_should_close())
             call ui_frame_begin()
+            ! A key goes straight to the program, whose output is what changes the
+            ! window. With more tabs their output may have come along with it.
+            if (count(used) == 1) then
+                if (terminal_keys("term" // itoa(active), terms(active), views(active))) then
+                    if (ui_keep_frame()) cycle
+                end if
+            end if
             if (ui_shortcut("ctrl+shift+t", label="New tab")) call open_tab(.false.)
             if (ui_shortcut("ctrl+shift+w", label="Close tab")) call close_tab(active)
             if (ui_shortcut("ctrl+shift+arrowright", repeat=.true.)) active = next_tab(active, 1)
